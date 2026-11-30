@@ -40,6 +40,8 @@ int	ft_printf(const char *format, ...)
 	int		count;
 	int		value;
 
+	if (!format)
+		return (-1);
 	va_start(arguments, format);
 	f = 0;
 	count = 0;
