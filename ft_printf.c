@@ -30,7 +30,21 @@ static int	ft_print_conversion(char specifier, va_list arguments)
 		return (ft_putptr(va_arg(arguments, void *)));
 	if (specifier == '%')
 		return (ft_putchar('%'));
+	if (specifier == 'a')
+		return (ft_putstr("hello world"));
 	return (-1);
+}
+
+static int	ft_process(const char **format, va_list arguments)
+{
+	if (**format == '%' && *(*format + 1))
+	{
+		(*format)++;
+		return (ft_print_conversion(**format, arguments));
+	}
+	if (**format == '%')
+		return (-1);
+	return (ft_putchar(**format));
 }
 
 int	ft_printf(const char *format, ...)
@@ -45,10 +59,7 @@ int	ft_printf(const char *format, ...)
 	count = 0;
 	while (*format)
 	{
-		if (*format == '%' && *(format + 1))
-			value = ft_print_conversion(*++format, arguments);
-		else
-			value = ft_putchar(*format);
+		value = ft_process(&format, arguments);
 		if (value == -1)
 		{
 			count = -1;
