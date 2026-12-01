@@ -36,26 +36,26 @@ static int	ft_print_conversion(char specifier, va_list arguments)
 int	ft_printf(const char *format, ...)
 {
 	va_list	arguments;
-	int		f;
 	int		count;
 	int		value;
 
+	if (!format)
+		return (-1);
 	va_start(arguments, format);
-	f = 0;
 	count = 0;
-	while (format[f])
+	while (*format)
 	{
-		if (format[f] == '%' && format[f + 1])
-			value = ft_print_conversion(format[++f], arguments);
+		if (*format == '%' && *(format + 1))
+			value = ft_print_conversion(*++format, arguments);
 		else
-			value = ft_putchar(format[f]);
+			value = ft_putchar(*format);
 		if (value == -1)
 		{
-			va_end(arguments);
-			return (-1);
+			count = -1;
+			break ;
 		}
 		count += value;
-		f++;
+		format++;
 	}
 	va_end(arguments);
 	return (count);
