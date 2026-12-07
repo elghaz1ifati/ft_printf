@@ -6,7 +6,7 @@
 /*   By: fatel-gh <fatel-gh@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 04:21:58 by fatel-gh          #+#    #+#             */
-/*   Updated: 2026/12/04 14:59:49 by fatel-gh         ###   ########.fr       */
+/*   Updated: 2026/12/07 08:53:11 by fatel-gh         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,7 +23,7 @@ int	ft_puthex(unsigned long n, const char *base)
 	while (base[len])
 		len++;
 	div = 1;
-	while (n / div >= len)
+	while (n / div >= len && div <= (unsigned long)-1 / len)
 		div = div * len;
 	count = 0;
 	while (div > 0)

@@ -33,7 +33,7 @@ well-structured, extensible program out of small functions.
 | `%X` | A number in uppercase hexadecimal |
 | `%%` | A percent sign |
 
-The return value is the number of characters printed, or `-1` if a `write` fails.
+The return value is the number of characters printed, or `-1` on failure (a failed `write`, a malformed format string, or an unsupported conversion).
 There is no buffering: every character goes straight to `write(1, ...)`.
 
 ### Project structure
@@ -221,8 +221,11 @@ pointer prints `(nil)`, as glibc does on Linux.
 
 Every printing function returns the number of bytes written, or `-1` if `write`
 fails. Each level checks the result of the level below and stops immediately on
-`-1`. The total can therefore be trusted as the return value of `ft_printf`, just
-like `printf()`.
+`-1`. Fixed literals (`"(null)"`, `"(nil)"`, `"0x"`) are checked against their
+full length, so a short write is reported as a failure. A malformed format string
+(a trailing `%` or an unsupported specifier) also makes `ft_printf` return `-1`.
+The total can therefore be trusted as the return value of `ft_printf`, just like
+`printf()`.
 
 ## Resources
 
